@@ -1,6 +1,44 @@
 const COSMOGRAPHIA_DATA = {
-    "lex-0001-book": {
-        "uid": "lex-0001-book",
+    "lex-0000-system": {
+        "uid": "lex-0000-system",
+        "label": "System",
+        "genus": "Coherent Set of Interacting Parts",
+        "definition": {
+            "primary_text": "A System is a set of distinct elements that are dynamically connected such that their interactions generate a pattern, behavior, or function over time. The whole is greater than the sum of its parts because the relationships among the parts create emergent order.",
+            "logical_constraints": [
+                { "attribute": "Parts", "question": "Does it contain distinct components?", "value": "Yes", "fail_redirect": "Single Object" },
+                { "attribute": "Interconnection", "question": "Do the parts affect one another?", "value": "Yes", "fail_redirect": "Non-System" },
+                { "attribute": "Purpose", "question": "Does the arrangement produce a persistent behavior or outcome?", "value": "Yes", "fail_redirect": "Non-System" }
+            ],
+            "essential_components": [
+                { "name": "Parts", "description": "The individual elements or actors within the structure." },
+                { "name": "Relationships", "description": "The causal, informational, or energetic connections that bind the parts together." },
+                { "name": "Function / Behavior", "description": "The pattern or outcome produced by the interactions over time." }
+            ],
+            "visual_construction": "Connected Nodes + Feedback Loop + Shared Center"
+        },
+        "relations": {
+            "exclusions": [
+                { "target": "Non-System", "reason": "A Non-System has parts without coherent interaction or function." },
+                { "target": "Collection", "reason": "A mere collection is not yet a system unless its parts form sustained relationships." }
+            ],
+            "comparisons": [
+                { "versus": "Non-System", "text": "A System has connected elements producing a persistent pattern. A Non-System is a group of things without that relational integrity." },
+                { "versus": "Mechanism", "text": "A mechanism is a type of system defined by a more specific, often engineered arrangement of parts." }
+            ],
+            "map_coordinates": {
+                "domain": "Logica",
+                "island": "Conceptual Distinctions",
+                "neighbors": ["Non-System", "Threshold", "Pattern"]
+            }
+        },
+        "examples": [
+            { "title": "Ecosystem", "description": "A living system of organisms, resources, and feedback loops." },
+            { "title": "Economy", "description": "A social system of production, exchange, and flows of value." }
+        ]
+    },
+    "lex-0002-book": {
+        "uid": "lex-0002-book",
         "label": "Book",
         "genus": "Physical Information Carrier",
         "definition": {

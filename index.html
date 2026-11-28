@@ -17,6 +17,9 @@
     <div id="app">
         <!-- Site Header -->
         <header class="site-header">
+            <a href="https://simonallmer.com" class="site-logo-link" target="_top" title="Simon Allmer Entertainment">
+                <img src="Logo/SALogoBig.png" alt="Simon Allmer" class="site-logo-img">
+            </a>
             <div class="header-left">
                 <div class="title-group">
                     <span class="site-title" onclick="navigateTo('home')">COSMOGRAPHIA</span>
@@ -25,12 +28,8 @@
                         <span id="nav-back" class="nav-arrow" onclick="goBack()" title="Go Back">&#8592;</span>
                         <span id="nav-forward" class="nav-arrow" onclick="goForward()" title="Go Forward">&#8594;</span>
                     </div>
-                    <nav class="header-nav">
-                        <span class="nav-link" onclick="navigateTo('domain-list')">DOMAINS</span>
-                    </nav>
                 </div>
             </div>
-            <a href="https://simonallmer.com" class="back-link" target="_top">Back to SA</a>
         </header>
 
         <!-- Home View (Search & Map Placeholder) -->
@@ -113,8 +112,36 @@
                             Societas.</li>
                     </ul>
 
+                    <h2 class="home-subtitle">Cultura — The Cultural Taxonomy</h2>
+
+                    <p class="home-text">A companion map to the lexicon: a catalogue of <strong class="accent-text">cultural
+                        techniques</strong>—the recurring, teachable operations by which culture makes itself, set apart
+                        from mere instinct by one test, recursion. It draws on many Domains at once (Technica, Societas,
+                        Aesthetica, Chronos and more), so it sits beside the Domains rather than within any single one.</p>
+                    <ul class="home-list">
+                        <li><a href="./cultura.html" target="_top" style="text-decoration:none;color:inherit;"><strong
+                                class="accent-text">The Taxonomy:</strong> an interactive map of the Orders sized by how
+                            many techniques each holds—click any cell for its definition and required roles.</a></li>
+                        <li><a href="./cultura-introduction.html" target="_top" style="text-decoration:none;color:inherit;"><strong
+                                class="accent-text">Introduction:</strong> the membership gate, the five ranks, and the
+                            Orders with the roles each requires.</a></li>
+                    </ul>
+
                     <div class="home-footer">
-                        &copy; 2026 <a href="https://simonallmer.com" target="_top">Simon Allmer Entertainment</a>
+                        <div class="version-block">
+                            <button id="app-version" class="version-button" type="button" aria-expanded="false">
+                                Version 0.0.1
+                            </button>
+                            <div id="version-changes" class="version-changes" aria-live="polite">
+                                <h4>Latest additions &amp; changes</h4>
+                                <ul>
+                                    <li>Added the explicit System entry and clarified its contrast with a Non-System.</li>
+                                    <li>Recorded the system criteria from Thinking in Systems: parts, interconnections, and function.</li>
+                                    <li>Introduced version tracking for the current Cosmographia build.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="copyright-line">&copy; 2026 <a href="https://simonallmer.com" target="_top">Simon Allmer Entertainment</a></div>
                     </div>
                 </div>
             </div>

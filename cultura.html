@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmographia | Cultura — The Cultural Taxonomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F5F1; --surface:#F1ECE6; --text:#1A1A1A; --text2:#4A4A4A;
+  --accent:#8B0000; --accent2:#1C3B57; --border:#D1CDC7; --border-strong:#8C8C8C;
+  --font-heading:'Libre Baskerville',serif; --font-title:'Cinzel',serif;
+  --font-body:'Lora',serif; --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+
+/* ── Shared site chrome ── */
+.site-header{background:var(--bg);padding:1.3rem 2rem;border-bottom:3px double var(--border-strong);display:flex;justify-content:space-between;align-items:center;}
+.site-logo-link{display:flex;align-items:center;flex-shrink:0;text-decoration:none;}
+.site-logo-img{height:26px;width:auto;display:block;filter:brightness(0);opacity:.85;transition:opacity .2s;}
+.site-logo-link:hover .site-logo-img{opacity:1;}
+.hgroup{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.15rem;}
+.hgroup .st{font-family:var(--font-title);font-weight:700;font-size:1.7rem;letter-spacing:1px;color:var(--text);text-transform:uppercase;text-decoration:none;}
+.hgroup .ss{font-family:var(--font-body);font-style:italic;font-size:.88rem;color:var(--text2);}
+
+/* ── Page ── */
+.page{max-width:1120px;margin:0 auto;padding:30px 24px 70px;}
+.phead{text-align:center;margin-bottom:20px;}
+.phead .brand{font-family:var(--font-title);letter-spacing:.3em;font-size:.72rem;color:var(--text2);}
+.phead .brand b{color:var(--accent);}
+.phead h1{font-family:var(--font-title);font-weight:700;font-size:1.7rem;letter-spacing:.1em;margin:.3em 0 .18em;}
+.phead .tag{font-family:var(--font-heading);font-style:italic;color:var(--text2);font-size:.96rem;max-width:620px;margin:0 auto;line-height:1.55;}
+
+.toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 12px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);}
+.cta{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-title);font-size:.82rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:10px 20px;transition:all .18s;}
+.cta:hover{background:var(--accent);color:var(--bg);}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.66rem;color:var(--text2);align-items:center;}
+.key span{display:inline-flex;align-items:center;gap:6px;}
+.key i{width:16px;height:12px;display:inline-block;border:1px solid var(--border-strong);}
+.key i.o{background:hsl(210,16%,92%);}
+.key i.f{background:hsl(210,16%,86%);}
+.key i.t{background:hsl(210,16%,80%);}
+.key i.p{background:hsl(210,8%,90%);border-style:dashed;}
+.key b{font-family:var(--font-title);color:var(--text);font-weight:700;letter-spacing:.03em;}
+
+#map{position:relative;width:100%;height:884px;background:var(--surface);
+  border:3px double var(--border-strong);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,253,249,.6);}
+.ocard{position:absolute;overflow:hidden;border:1px solid var(--border-strong);}
+.ocard.prov{border:1px dashed var(--border-strong);}
+.ohd{position:absolute;left:0;right:0;top:0;height:19px;z-index:3;pointer-events:none;overflow:hidden;
+  background:rgba(255,253,249,.74);}
+.ohd .on{font-family:var(--font-title);font-weight:700;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--text);padding:3px 6px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;}
+.fhd{position:absolute;z-index:2;pointer-events:none;font-family:var(--font-heading);font-style:italic;font-size:.6rem;
+  color:var(--text2);padding:1px 4px;white-space:nowrap;overflow:hidden;}
+.cell{position:absolute;overflow:hidden;cursor:pointer;border:.5px solid rgba(60,48,34,.22);transition:filter .12s,outline .12s;outline:0 solid transparent;}
+.cell:hover{filter:brightness(.955);outline:1.5px solid var(--accent);z-index:9;}
+.cell .tl{position:absolute;left:5px;top:3px;right:4px;font-family:var(--font-body);font-size:.66rem;line-height:1.08;
+  color:var(--text);pointer-events:none;}
+
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:280px;background:#fffdf9;border:1px solid var(--border-strong);
+  border-top:3px solid var(--accent);padding:11px 13px;box-shadow:0 8px 26px rgba(40,30,20,.2);opacity:0;transition:opacity .1s;}
+#tip .tn{font-family:var(--font-title);font-weight:700;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;}
+#tip .to{font-family:var(--font-mono);font-size:.62rem;color:var(--accent2);margin:3px 0 7px;letter-spacing:.02em;}
+#tip .tt{font-family:var(--font-body);font-size:.86rem;color:var(--text);line-height:1.45;}
+.rec{display:block;margin-top:7px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.02em;color:var(--accent2);opacity:.75;}
+
+#scrim{position:fixed;inset:0;background:rgba(26,20,14,.3);z-index:55;display:none;}
+#scrim.on{display:block;}
+#panel{position:fixed;top:0;right:0;height:100%;width:372px;max-width:92vw;background:#fffdf9;border-left:3px solid var(--accent);
+  box-shadow:-12px 0 36px rgba(40,30,20,.22);transform:translateX(102%);transition:transform .24s ease;z-index:60;overflow-y:auto;padding:30px 28px 48px;}
+#panel.open{transform:translateX(0);}
+#panel .close{position:absolute;top:14px;right:18px;cursor:pointer;font-family:var(--font-mono);font-size:.8rem;color:var(--text2);letter-spacing:.06em;}
+#panel .close:hover{color:var(--accent);}
+#panel .pord{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.18em;color:var(--text2);text-transform:uppercase;}
+#panel h2{font-family:var(--font-title);font-weight:700;font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;margin:.12em 0 .14em;}
+#panel .hrule{height:2px;width:44px;margin:4px 0 2px;}
+#panel .flag{font-family:var(--font-mono);font-size:.64rem;color:var(--accent);border:1px dashed var(--accent);display:inline-block;padding:3px 8px;margin:8px 0 2px;}
+#panel .req{font-family:var(--font-heading);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text2);margin:20px 0 8px;}
+#panel .chips{display:flex;flex-wrap:wrap;gap:6px;}
+#panel .chip{font-family:var(--font-mono);font-size:.72rem;background:var(--surface);border:1px solid var(--border);padding:4px 10px;color:var(--accent2);}
+#panel .fam{margin-top:16px;}
+#panel .fn{font-family:var(--font-heading);font-style:italic;font-weight:700;font-size:.94rem;border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:4px;}
+#panel .tq{font-family:var(--font-body);font-size:.86rem;color:var(--text);padding:5px 0;}
+#panel .tq b{font-family:var(--font-heading);}
+#panel .tq .rec{margin-top:4px;}
+
+.meter{font-family:var(--font-mono);font-size:.74rem;color:var(--text2);text-align:center;margin:16px 0 0;}
+.meter b{font-family:var(--font-title);color:var(--text);}
+.hint{font-family:var(--font-heading);font-style:italic;color:var(--text2);font-size:.84rem;text-align:center;margin:10px auto 0;max-width:720px;line-height:1.6;}
+
+@media(max-width:620px){.site-header{padding:1rem 1.1rem;}.hgroup .st{font-size:1.3rem;}.site-logo-img{height:32px;}#map{height:1200px;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="https://simonallmer.com" class="site-logo-link" target="_top" title="Simon Allmer Entertainment">
+    <img src="Logo/SALogoBig.png" alt="Simon Allmer" class="site-logo-img">
+  </a>
+  <div class="hgroup">
+    <a href="./index.html" class="st" target="_top">Cosmographia</a>
+    <span class="ss">The Universal Lexicon</span>
+  </div>
+</header>
+
+<div class="page">
+  <div class="phead">
+    <div class="brand"><b>CULTURA</b> &nbsp;·&nbsp; THE CULTURAL TAXONOMY</div>
+    <h1>A Map of Cultural Techniques</h1>
+    <div class="tag">The recurring, teachable operations by which culture makes itself. Each Order is sized by the number of techniques it holds; hover a parcel for its definition, open one for the roles it requires.</div>
+  </div>
+
+  <div class="toolbar">
+    <a class="cta" href="./cultura-introduction.html">▸ Introduction</a>
+    <div class="key">
+      <span><i class="o"></i><b>Order</b></span>
+      <span><i class="f"></i><b>Family</b></span>
+      <span><i class="t"></i><b>Technique</b></span>
+      <span><i class="p"></i>provisional&nbsp;◇</span>
+    </div>
+  </div>
+
+  <div id="map"></div>
+  <div class="meter" id="meter"></div>
+  <p class="hint">A living plate. The Orders are where this pass landed, not where they must stay — dashed parcels are provisional and may yet fold into a Family of another Order.</p>
+</div>
+
+<div id="tip"><div class="tn"></div><div class="to"></div><div class="tt"></div></div>
+<div id="scrim"></div>
+<div id="panel"><span class="close" id="pclose">✕ CLOSE</span><div class="pbody"></div></div>
+
+<script>
+// Each technique: [name, definition, recursion-tag]
+const ORDERS=[
+ {name:"Communication",roles:"sender · message · medium · receiver · feedback",hue:210,fam:[
+   {name:"Oral",t:[["Speaking","Producing meaning as patterned sound within a shared tongue.","speak about speaking"],["Naming","Fixing a word to a thing so it can be called.","a word for words"],["Narrating","Ordering events into a told sequence.","a story about storytelling"]]},
+   {name:"Graphic",t:[["Writing","Fixing speech as durable visible marks.","write about writing"],["Notating","Encoding a domain in a purpose-built symbol set.","notate a notation"]]},
+   {name:"Gestural",t:[["Signing","Carrying meaning in manual and bodily gesture.","sign about signing"],["Pointing","Directing another's attention to a located thing.","deixis of deixis"]]},
+   {name:"Signal",t:[["Encoding","Converting a message into an agreed cipher or format.","encode an encoding"],["Broadcasting","Sending one message to many receivers at once.","broadcast about broadcasts"]]}]},
+ {name:"Reckoning",roles:"units · a standard · a count",hue:46,fam:[
+   {name:"Counting",t:[["Counting","Matching items one-to-one against the number sequence.","count the counts"],["Tallying","Recording a running total in repeated marks.","a tally of tallies"],["Scoring","Assigning numeric value to performance by rule.","score the scores"]]},
+   {name:"Measuring",t:[["Measuring","Comparing a magnitude to a fixed unit.","measure a measurement"],["Weighing","Determining mass against a known standard.","weigh the weighings"]]},
+   {name:"Calculating",t:[["Calculating","Deriving new quantities from given ones by rule.","calculate over calculations"],["Proving","Establishing a claim by necessary steps.","prove a proof"]]}]},
+ {name:"Arrangement",roles:"elements · a space · a relation",hue:282,fam:[
+   {name:"Sequence (1D)",t:[["Ordering","Placing elements in a single determined sequence.","order the orderings"],["Ranking","Sorting items by relative worth on one scale.","rank the rankings"]]},
+   {name:"Tessellation (2D)",t:[["Tiling","Covering a plane with repeated shapes, no gaps.","tile a tiling"],["Patterning","Repeating a motif across a surface by rule.","a pattern of patterns"]]},
+   {name:"Packing (3D)",t:[["Stacking","Piling elements so each bears the next.","stack stacks"],["Nesting","Setting forms inside forms of like kind.","nest a nesting"]]},
+   {name:"Network",t:[["Linking","Joining discrete nodes into a connected web.","link to links"],["Weaving","Interlacing strands into a coherent fabric.","weave a weave"]]}]},
+ {name:"Making",roles:"material · tool · form · maker",hue:20,fam:[
+   {name:"Shaping",t:[["Carving","Removing material to release a form.","a relief of a relief"],["Throwing (clay)","Raising a hollow vessel from spinning clay.","a mould of a cast"],["Forging","Shaping heated metal by compressive blows.","forge a forging"]]},
+   {name:"Joining",t:[["Assembling","Combining parts into a working whole.","assemble assemblies"],["Binding","Fastening elements together with a flexible tie.","bind the bindings"]]},
+   {name:"Transforming",t:[["Cooking","Transforming food by controlled heat.","reduce a reduction"],["Dyeing","Fixing colour into a material's body.","overdye a dyed cloth"]]}]},
+ {name:"Cultivation",roles:"organism · environment · tending · cycle",hue:120,fam:[
+   {name:"Planting",t:[["Grafting","Joining living tissue of two plants to grow as one.","graft onto a graft"],["Pruning","Cutting growth to steer a plant into form.","prune the pruned"]]},
+   {name:"Herding",t:[["Breeding","Selecting mates to shape the traits of a line.","breed the breeders"],["Droving","Moving a herd on foot over distance.","drive a drove"]]},
+   {name:"Fostering",t:[["Fermenting","Steering microbial change to transform a substance.","ferment a ferment — backslopping"]]}]},
+ {name:"Exchange",roles:"parties · goods · value · agreement",hue:162,fam:[
+   {name:"Gift",t:[["Gifting","Transferring a good so as to create obligation.","a gift answering a gift"],["Hosting","Receiving guests under a duty of care.","host the hosts"]]},
+   {name:"Barter",t:[["Trading","Swapping goods held to be of equal value.","trade a trade — arbitrage"],["Haggling","Negotiating a price by offer and counter.","haggle over the haggling"]]},
+   {name:"Market",t:[["Pricing","Assigning a good its exchange value in a market.","price a price — derivatives"],["Staking","Committing value on an uncertain outcome.","bet on a bet — a hedge"],["Lending","Advancing a good against future return.","lend against a loan"]]}]},
+ {name:"Governance",roles:"members · a rule · authority · sanction",hue:230,fam:[
+   {name:"Agreement",t:[["Agreeing","Binding parties to a common undertaking.","agree on an agreement"],["Federating","Uniting bodies under a shared compact.","a federation of federations"]]},
+   {name:"Law",t:[["Legislating","Enacting binding general rules.","a law about laws"],["Judging","Applying a rule to a case to reach a verdict.","judge the judging — appeals"]]},
+   {name:"Office",t:[["Electing","Choosing office-holders by collective vote.","elect the electors"],["Delegating","Entrusting authority to another to act.","delegate the delegation"]]}]},
+ {name:"Orientation",roles:"a position · a reference frame · a path",hue:190,fam:[
+   {name:"Wayfinding",t:[["Tracking","Following a trail of signs to a quarry.","track a tracker"],["Aligning","Setting a thing true to a reference.","align the alignments"]]},
+   {name:"Mapping",t:[["Mapping","Reducing a space to a scaled representation.","a map of maps — an atlas"],["Surveying","Measuring terrain to fix its layout.","survey the surveys"]]},
+   {name:"Timekeeping",t:[["Timing","Marking the passage of intervals.","a timer that times timers"],["Scheduling","Assigning events to positions in time.","a schedule of schedules"]]}]},
+ {name:"Representation",roles:"referent · image · surface · viewer",hue:320,fam:[
+   {name:"Depiction",t:[["Drawing","Rendering a likeness in line.","draw a drawing"],["Sculpting","Rendering a likeness in three dimensions.","a model of a model"]]},
+   {name:"Projection",t:[["Projecting","Casting an image onto a surface.","project a projection"],["Animating","Giving still images the illusion of motion.","a film of films"]]},
+   {name:"Worn image",t:[["Masking","Wearing a fashioned face to present another.","mask a mask"],["Puppeteering","Animating a figure to stand for a character.","a puppet of puppets"]]}]},
+ {name:"Record",roles:"an event · a trace · a store · retrieval",hue:60,fam:[
+   {name:"Inscription",t:[["Listing","Setting items down as discrete entries.","a list of lists"],["Cataloguing","Describing items in a retrievable order.","catalogue the catalogues"]]},
+   {name:"Collection",t:[["Collecting","Gathering kindred objects into a held set.","collect collections"],["Archiving","Storing records for lasting retrieval.","archive the archives"]]},
+   {name:"Mnemonic",t:[["Memorizing","Fixing content in memory for later recall.","a mnemonic for mnemonics"],["Indexing","Keying content to its location for lookup.","index the indexes"]]}]},
+ {name:"Rhythm",roles:"a pulse · a body / instrument · repetition",hue:0,fam:[
+   {name:"Music",t:[["Drumming","Sounding a pulse in struck beats.","a rhythm of rhythms — polyrhythm"],["Harmonizing","Sounding pitches together by rule.","harmony of harmonies — counterpoint"]]},
+   {name:"Dance",t:[["Dancing","Moving the body in time to a measure.","a dance of dances — a suite"],["Stepping","Patterning footfalls into a figure.","steps within steps"]]},
+   {name:"Rite",t:[["Chanting","Voicing words on a sustained measured tone.","a chant answering a chant — antiphon"],["Processioning","Moving a body of people in ordered file.","processions of processions"]]}]},
+ {name:"Veiling",roles:"an object · an observer · an interposed layer",hue:258,fam:[
+   {name:"Concealment",t:[["Concealing","Removing a thing from view.","conceal the concealed"],["Encrypting","Hiding the content of a message behind a cipher.","encrypt an encryption"]]},
+   {name:"Deception",t:[["Disguising","Altering appearance to pass as other.","disguise the disguise"],["Feigning","Showing a false intent to mislead.","feign a feint"]]},
+   {name:"Display",t:[["Signalling","Making a state deliberately visible.","a signal about signals"],["Flaunting","Displaying openly to impress or warn.","flaunt the flaunting"]]}]},
+ {name:"Contest",roles:"opponents · a field · a win-rule",hue:12,fam:[
+   {name:"Projection",t:[["Throwing","Propelling a mass at a target by arm.","a volley answered by a volley"],["Shooting","Releasing stored energy to drive a projectile.","a drone shot that shoots on — fire returned"]]},
+   {name:"Striking",t:[["Striking","Delivering a blow to an opponent.","a blow answered — the exchange"],["Parrying","Deflecting an incoming attack.","parry a parry — the riposte"]]},
+   {name:"Deciding",t:[["Targeting","Directing force to a chosen point.","aim corrected by aim"],["Eliminating","Removing contestants until one remains.","eliminate among the eliminated — repechage"]]}]},
+
+ {name:"Pedagogy",roles:"master · novice · skill · practice",hue:90,fam:[
+   {name:"Demonstration",t:[["Demonstrating","Performing a skill for another to see.","show how to show"],["Modelling","Enacting conduct for another to copy.","model the modelling"]]},
+   {name:"Drilling",t:[["Drilling","Repeating an act until it is fixed.","practise practising"],["Correcting","Adjusting an error toward the right form.","correct a correction"]]},
+   {name:"Transmission",t:[["Teaching","Imparting a skill or body of knowledge.","teach how to teach"],["Apprenticing","Learning a craft by serving its master.","an apprentice who takes apprentices"]]}]},
+ {name:"Inquiry",roles:"phenomenon · question · method · conclusion",hue:175,fam:[
+   {name:"Observation",t:[["Observing","Attending closely to record what occurs.","observe the observing"],["Noticing","Catching a salient detail from the field.","notice what you notice"]]},
+   {name:"Classification",t:[["Classifying","Sorting phenomena into kinds by shared traits.","classify the classifications"],["Defining","Fixing the exact bounds of a term.","define a definition"]]},
+   {name:"Testing",t:[["Hypothesising","Framing a testable account of a phenomenon.","a hypothesis about hypotheses"],["Experimenting","Testing a claim under controlled conditions.","a study of studies — meta-analysis"]]}]},
+ {name:"Dwelling",roles:"site · material · enclosure · inhabitant",hue:34,fam:[
+   {name:"Enclosing",t:[["Walling","Raising a barrier to divide space.","walls within walls"],["Roofing","Covering a space against the sky.","a roof over a roof"]]},
+   {name:"Thresholding",t:[["Gating","Setting a controllable opening in a barrier.","a gate to the gates"],["Bridging","Spanning a gap for passage.","bridge the bridges"]]},
+   {name:"Raising",t:[["Framing","Raising a load-bearing skeleton.","frame a framing"],["Storeying","Stacking habitable levels.","a storey upon a storey"]]}]},
+ {name:"Kinship",roles:"persons · a bond · recognition · obligation",hue:340,fam:[
+   {name:"Bonding",t:[["Marrying","Binding persons into a recognised union.","an alliance of alliances"],["Befriending","Forming a chosen bond of trust.","befriend the befriended"]]},
+   {name:"Initiation",t:[["Initiating","Admitting a person to a status by rite.","initiate the initiators"],["Vowing","Binding oneself by a solemn promise.","a vow upon vows"]]},
+   {name:"Lineage",t:[["Descending","Tracing persons through a line of birth.","a house of houses"],["Adopting","Taking a non-kin person into the line.","graft a branch onto the line"]]}]},
+ {name:"Healing",roles:"body · ailment · remedy · healer",hue:150,fam:[
+   {name:"Diagnosis",t:[["Diagnosing","Naming an ailment from its signs.","a second opinion — diagnose the diagnosis"],["Examining","Inspecting a body for its condition.","examine the examination"]]},
+   {name:"Treatment",t:[["Dosing","Giving a remedy in measured amount.","titrate — dose the dosing"],["Mending","Repairing damaged tissue or bone.","mend a mending"]]},
+   {name:"Care",t:[["Nursing","Sustaining a body through its recovery.","nurse the nurses"],["Grooming","Tending the surface and order of a body.","groom the groomers"]]}]},
+
+ {name:"Devotion",prov:true,roles:"devotee · the sacred · offering · mediation",hue:272,fam:[
+   {name:"Prayer",t:[["Praying","Addressing the sacred in words.","intercede — pray for prayer"],["Blessing","Conferring sacred favour on a thing.","bless the blessing"]]},
+   {name:"Offering",t:[["Offering","Giving a thing up to the sacred.","a tithe of tithes"],["Sacrificing","Destroying a valued thing as offering.","consecrate the offering"]]},
+   {name:"Divination",t:[["Divining","Reading signs for hidden knowledge.","divine a divination"],["Consecrating","Setting a thing apart as holy.","ordain the ordainers"]]}]},
+ {name:"Conveyance",prov:true,roles:"body or cargo · vehicle · route",hue:200,fam:[
+   {name:"Carrying",t:[["Carrying","Bearing a load on the body itself.","porters of porters"],["Loading","Placing cargo onto a carrier.","load a loader"]]},
+   {name:"Hauling",t:[["Hauling","Drawing a heavy load over ground.","a wagon train — haul the haulers"],["Harnessing","Yoking animal power to a load.","harness the harnessed — a team"]]},
+   {name:"Relaying",t:[["Relaying","Passing a load along a chain of carriers.","a chain — relay a relay"],["Ferrying","Carrying across a water gap.","ferry the ferries"]]}]},
+ {name:"Adornment",prov:true,roles:"body or surface · ornament · display · beholder",hue:300,fam:[
+   {name:"Dressing",t:[["Dressing","Clothing the body for show and station.","layering — dress the dressing"],["Draping","Arranging cloth on the body in folds.","drape a drape"]]},
+   {name:"Marking",t:[["Tattooing","Marking the skin with fixed pigment.","a tattoo over a tattoo"],["Bodypainting","Colouring the skin with washable pigment.","paint over the painted"]]},
+   {name:"Styling",t:[["Styling","Shaping appearance to a prevailing taste.","a fashion of fashions"],["Grooming","Tending hair and body to a kept order.","groom the groomers"]]}]},
+ {name:"Play",prov:true,roles:"player · a pretend-frame · a toy or role · release",hue:50,fam:[
+   {name:"Pretending",t:[["Pretending","Acting within an agreed unreal frame.","play within the play"],["Miming","Representing action without props or words.","mime a miming"]]},
+   {name:"Make-believe",t:[["Role-playing","Taking on a character within a game.","a role inside a role"],["Storyplaying","Building a shared tale in play.","a frame within a frame"]]},
+   {name:"Toying",t:[["Tinkering","Manipulating a thing to see what it does.","tinker with the tinkering"],["Exploring","Ranging freely to discover.","explore the exploring"]]}]},
+ {name:"Attention",prov:true,roles:"a mind · an object · a turning-toward",hue:222,fam:[
+   {name:"Focusing",t:[["Focusing","Narrowing the mind onto one object.","focus on focusing"],["Attending","Holding the mind on what is present.","attend to attending"]]},
+   {name:"Contemplation",t:[["Meditating","Training awareness by sustained practice.","be aware of awareness"],["Contemplating","Dwelling steadily on a matter.","contemplate contemplation"]]},
+   {name:"Observation",t:[["Watching","Keeping sustained visual attention.","watch the watchers"],["Listening","Keeping sustained aural attention.","listen to listening"]]}]},
+];
+
+function worstRatio(areas,side){const s=areas.reduce((a,b)=>a+b,0);const len=s/side;let w=0;for(const a of areas){const long=a/len;const r=Math.max(long/len,len/long);if(r>w)w=r;}return w;}
+function squarify(items,x,y,w,h){
+  const total=items.reduce((s,n)=>s+n.value,0);
+  if(total<=0||w<=1||h<=1) return items.map(n=>({ref:n.ref,x,y,w:0,h:0}));
+  const scale=(w*h)/total;const nodes=items.map(n=>({...n,_a:n.value*scale}));
+  const out=[];let rx=x,ry=y,rw=w,rh=h,i=0;
+  while(i<nodes.length){
+    const side=Math.min(rw,rh);let row=[nodes[i]],rowA=[nodes[i]._a],prev=worstRatio(rowA,side),j=i+1;
+    while(j<nodes.length){const testA=rowA.concat(nodes[j]._a);const wr=worstRatio(testA,side);if(wr>prev)break;prev=wr;row.push(nodes[j]);rowA=testA;j++;}
+    const rowSum=rowA.reduce((a,b)=>a+b,0),len=rowSum/side;
+    if(rw>=rh){let yy=ry;for(const n of row){const ch=n._a/len;out.push({ref:n.ref,x:rx,y:yy,w:len,h:ch});yy+=ch;}rx+=len;rw-=len;}
+    else{let xx=rx;for(const n of row){const cw=n._a/len;out.push({ref:n.ref,x:xx,y:ry,w:cw,h:len});xx+=cw;}ry+=len;rh-=len;}
+    i=j;
+  }
+  return out;
+}
+const map=document.getElementById('map'),tip=document.getElementById('tip');
+function tint(h,s,l){return `hsl(${h},${s}%,${l}%)`;}
+function countTechs(o){return o.fam.reduce((s,f)=>s+f.t.length,0);}
+
+function render(){
+  map.innerHTML='';
+  const W=map.clientWidth,H=map.clientHeight;
+  const orderItems=ORDERS.map(o=>({value:countTechs(o),ref:o}));
+  const oRects=squarify(orderItems,0,0,W,H);
+  oRects.forEach(or=>{
+    const o=or.ref;const sat=o.prov?9:15;
+    const card=document.createElement('div');card.className='ocard'+(o.prov?' prov':'');
+    card.style.left=or.x+'px';card.style.top=or.y+'px';card.style.width=or.w+'px';card.style.height=or.h+'px';
+    card.style.background=tint(o.hue,sat,93);
+    map.appendChild(card);
+    const hd=document.createElement('div');hd.className='ohd';hd.style.left=or.x+'px';hd.style.top=or.y+'px';hd.style.width=or.w+'px';
+    hd.style.borderBottom='2px solid '+tint(o.hue,o.prov?26:42,52);
+    hd.innerHTML=`<span class="on">${o.name}${o.prov?' ◇':''}</span>`;map.appendChild(hd);
+    const oHead=19,padX=3,padB=3;
+    const ix=or.x+padX,iy=or.y+oHead,iw=or.w-padX*2,ih=or.h-oHead-padB;
+    if(iw<4||ih<4) return;
+    const famItems=o.fam.map((f,fi)=>({value:f.t.length,ref:{f,fi}}));
+    const fRects=squarify(famItems,ix,iy,iw,ih);
+    fRects.forEach(fr=>{
+      const {f,fi}=fr.ref;const gap=1.5;
+      const fx=fr.x+gap,fy=fr.y+gap,fw=fr.w-gap*2,fh=fr.h-gap*2;
+      if(fw<3||fh<3) return;
+      const fHead=(fh>28&&fw>46)?12:0;
+      const tItems=f.t.map((t,ti)=>({value:1,ref:{t,ti}}));
+      const tRects=squarify(tItems,fx,fy+fHead,fw,fh-fHead);
+      tRects.forEach(tr=>{
+        const {t,ti}=tr.ref;
+        const lum=Math.max(79,89-fi*2-(ti%2)*2);
+        const d=document.createElement('div');d.className='cell';
+        d.style.left=tr.x+'px';d.style.top=tr.y+'px';d.style.width=tr.w+'px';d.style.height=tr.h+'px';
+        d.style.background=tint(o.hue,sat+1,lum);
+        if(tr.w>58&&tr.h>22){const l=document.createElement('div');l.className='tl';l.textContent=t[0];d.appendChild(l);}
+        d.addEventListener('mousemove',e=>showTip(e,t[0],o.name+' ▸ '+f.name,t[1],t[2]));
+        d.addEventListener('mouseleave',hideTip);
+        d.addEventListener('click',()=>openPanel(o));
+        map.appendChild(d);
+      });
+      if(fHead){const fl=document.createElement('div');fl.className='fhd';fl.style.left=fx+'px';fl.style.top=fy+'px';fl.style.width=fw+'px';fl.textContent=f.name;map.appendChild(fl);}
+    });
+  });
+}
+function showTip(e,n,path,def,rec){
+  tip.querySelector('.tn').textContent=n;
+  tip.querySelector('.to').textContent=path;
+  tip.querySelector('.tt').innerHTML=def+'<span class="rec">↻ '+rec+'</span>';
+  tip.style.opacity='1';
+  let x=e.clientX+14,y=e.clientY+14;
+  if(x+290>window.innerWidth)x=e.clientX-290;
+  if(y+140>window.innerHeight)y=e.clientY-140;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.style.opacity='0';}
+
+const panel=document.getElementById('panel'),scrim=document.getElementById('scrim');
+function openPanel(o){
+  hideTip();
+  const roles=o.roles.split('·').map(r=>`<span class="chip">${r.trim()}</span>`).join('');
+  const fams=o.fam.map(f=>`<div class="fam"><div class="fn">${f.name}</div>`+
+    f.t.map(t=>`<div class="tq"><b>${t[0]}</b> — ${t[1]}<span class="rec">↻ ${t[2]}</span></div>`).join('')+`</div>`).join('');
+  panel.querySelector('.pbody').innerHTML=
+    `<div class="pord">Order · requires</div><h2 style="color:${tint(o.hue,38,34)}">${o.name}</h2>`+
+    `<div class="hrule" style="background:${tint(o.hue,42,50)}"></div>`+
+    (o.prov?`<div class="flag">◇ provisional — may resolve into a Family</div>`:``)+
+    `<div class="req">Required roles — what must exist</div><div class="chips">${roles}</div>`+
+    `<div class="req">Families &amp; techniques</div>${fams}`;
+  panel.style.borderLeftColor=tint(o.hue,42,45);
+  panel.classList.add('open');scrim.classList.add('on');
+}
+function closePanel(){panel.classList.remove('open');scrim.classList.remove('on');}
+document.getElementById('pclose').addEventListener('click',closePanel);
+scrim.addEventListener('click',closePanel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+
+const nT=ORDERS.reduce((s,o)=>s+countTechs(o),0),nF=ORDERS.reduce((s,o)=>s+o.fam.length,0),nP=ORDERS.filter(o=>o.prov).length;
+document.getElementById('meter').innerHTML=`<b>${ORDERS.length}</b> Orders (<b>${nP}</b> provisional) &nbsp;·&nbsp; <b>${nF}</b> Families &nbsp;·&nbsp; <b>${nT}</b> seed Techniques &nbsp;—&nbsp; against the ~1,728 estimated`;
+window.addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

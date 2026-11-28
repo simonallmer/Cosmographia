@@ -50,7 +50,7 @@ body {
 /* Site Header */
 .site-header {
     background-color: var(--bg-color);
-    padding: 1.5rem 2rem;
+    padding: 0.9rem 2rem;
     border-bottom: 3px double var(--border-strong);
     /* Double line for classic feel */
     flex-shrink: 0;
@@ -157,6 +157,44 @@ body {
 .back-link:hover {
     background-color: var(--text-primary);
     color: var(--bg-color);
+}
+
+/* SA logo (top-left on every page) — source art is white, recoloured to ink */
+.site-logo-link {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.site-logo-img {
+    height: 26px;
+    width: auto;
+    display: block;
+    filter: brightness(0);
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+.site-logo-link:hover .site-logo-img {
+    opacity: 1;
+}
+
+/* Cosmographia title group now sits on the right */
+.site-header .title-group {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.site-header .header-nav,
+.site-header .nav-arrows {
+    justify-content: flex-end;
+}
+
+/* Keep anchor-based nav links visually identical to the span ones */
+a.nav-link {
+    color: inherit;
+    text-decoration: none;
 }
 
 /* Views */
@@ -847,6 +885,67 @@ body.embed-mode .view-section {
     border-top: 1px solid var(--border-color);
     padding-top: 1.5rem;
     font-style: italic;
+}
+
+.version-block {
+    margin-bottom: 0.8rem;
+}
+
+.version-button {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.version-button:hover,
+.version-button[aria-expanded="true"] {
+    background: var(--text-primary);
+    color: var(--bg-color);
+}
+
+.version-changes {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease;
+    margin-top: 0;
+    text-align: left;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 0 1rem;
+}
+
+.version-changes.open {
+    max-height: 240px;
+    opacity: 1;
+    margin-top: 0.75rem;
+    padding: 1rem;
+}
+
+.version-changes h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.version-changes ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+    line-height: 1.7;
+}
+
+.copyright-line {
+    margin-top: 0.4rem;
 }
 
 .home-footer a {

@@ -18,6 +18,23 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('embed-mode');
     }
 
+    const versionButton = document.getElementById('app-version');
+    const versionChanges = document.getElementById('version-changes');
+
+    if (versionButton && versionChanges) {
+        versionButton.addEventListener('click', () => {
+            const isOpen = versionChanges.classList.toggle('open');
+            versionButton.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!versionButton.contains(event.target) && !versionChanges.contains(event.target)) {
+                versionChanges.classList.remove('open');
+                versionButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
     navigateTo('home');
     setupSearch();
     renderSVG();
@@ -179,30 +196,41 @@ function setupSearch() {
     const searchInput = document.getElementById('concept-search');
     const resultsContainer = document.getElementById('search-results');
 
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
+    const getMatches = (query) => {
+        const normalized = query.trim().toLowerCase();
+        if (!normalized) return [];
 
-        if (query.length < 1) {
+        const exactMatches = [];
+        const partialMatches = [];
+
+        Object.values(COSMOGRAPHIA_DATA).forEach(item => {
+            const label = item.label.toLowerCase();
+            const uid = item.uid.toLowerCase();
+            if (label === normalized || uid === normalized) {
+                exactMatches.push(item);
+            } else if (label.includes(normalized) || uid.includes(normalized)) {
+                partialMatches.push(item);
+            }
+        });
+
+        return [...exactMatches, ...partialMatches];
+    };
+
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value;
+        if (!query.trim()) {
             resultsContainer.style.display = 'none';
             return;
         }
 
-        // Filter concepts
-        const matches = Object.values(COSMOGRAPHIA_DATA).filter(item =>
-            item.label.toLowerCase().includes(query) ||
-            item.uid.includes(query)
-        );
-
+        const matches = getMatches(query);
         renderSearchResults(matches, resultsContainer);
     });
 
     searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-            // Select first match if any
-            const query = e.target.value.toLowerCase();
-            const matches = Object.values(COSMOGRAPHIA_DATA).filter(item =>
-                item.label.toLowerCase().includes(query)
-            );
+            const query = e.target.value;
+            const matches = getMatches(query);
             if (matches.length > 0) {
                 navigateTo('concept', matches[0].uid);
             }
