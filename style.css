@@ -101,7 +101,7 @@ body {
 .site-title {
     font-family: var(--font-title);
     font-weight: 700;
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     letter-spacing: 1px;
     color: var(--text-primary);
     text-transform: uppercase;
@@ -111,7 +111,7 @@ body {
 .site-subtitle {
     font-family: var(--font-body);
     font-style: italic;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
     letter-spacing: 0;
 }
