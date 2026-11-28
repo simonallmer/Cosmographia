@@ -112,17 +112,17 @@
                             Societas.</li>
                     </ul>
 
-                    <h2 class="home-subtitle">Cultura — The Cultural Taxonomy</h2>
+                    <h2 class="home-subtitle">The Cultural Taxonomy</h2>
 
                     <p class="home-text">A companion map to the lexicon: a catalogue of <strong class="accent-text">cultural
                         techniques</strong>—the recurring, teachable operations by which culture makes itself, set apart
                         from mere instinct by one test, recursion. It draws on many Domains at once (Technica, Societas,
                         Aesthetica, Chronos and more), so it sits beside the Domains rather than within any single one.</p>
                     <ul class="home-list">
-                        <li><a href="./cultura.html" target="_top" style="text-decoration:none;color:inherit;"><strong
+                        <li><a href="./cultural-taxonomy.html" style="text-decoration:none;color:inherit;"><strong
                                 class="accent-text">The Taxonomy:</strong> an interactive map of the Orders sized by how
                             many techniques each holds—click any cell for its definition and required roles.</a></li>
-                        <li><a href="./cultura-introduction.html" target="_top" style="text-decoration:none;color:inherit;"><strong
+                        <li><a href="./cultural-taxonomy-introduction.html" style="text-decoration:none;color:inherit;"><strong
                                 class="accent-text">Introduction:</strong> the membership gate, the five ranks, and the
                             Orders with the roles each requires.</a></li>
                     </ul>
@@ -256,6 +256,19 @@
 
     <script src="data.js"></script>
     <script src="script.js"></script>
+    <script>
+        // Shareable deep link: <url>#culturaltaxonomy opens the Cultural Taxonomy page
+        (function () {
+            function routeHash() {
+                var h = (location.hash || '').toLowerCase();
+                if (h === '#culturaltaxonomy' || h === '#cultural-taxonomy') {
+                    location.replace('cultural-taxonomy.html');
+                }
+            }
+            window.addEventListener('hashchange', routeHash);
+            routeHash();
+        })();
+    </script>
 </body>
 
 </html>
